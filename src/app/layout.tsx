@@ -10,7 +10,7 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.varun.fun"),
+  metadataBase: new URL("https://varun.fun"),
   title: {
     default: "Varun L",
     template: "%s | Varun L",
@@ -19,11 +19,11 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Varun L",
     description: "Developer",
-    url: "https://www.varun.fun",
+    url: "https://varun.fun",
     siteName: "Varun L",
     locale: "en_US",
     type: "website",
-    images: ["https://www.varun.fun/og/home"],
+    images: ["https://varun.fun/og/home"],
   },
   robots: {
     index: true,

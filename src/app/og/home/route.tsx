@@ -39,7 +39,7 @@ export async function GET(request: Request) {
         }}
       >
         <img
-          src="https://www.varun.fun/varun.jpg"
+          src="https://varun.fun/varun.jpg"
           style={{
             position: "absolute",
             bottom: "40px",

@@ -27,10 +27,10 @@ export async function generateMetadata({ params }: PageProps) {
       description: post.metadata.description,
       publishedTime,
       type: "article",
-      url: `https://www.varun.fun/blog/${post.slug}`,
+      url: `https://varun.fun/blog/${post.slug}`,
       images: [
         {
-          url: `https://www.varun.fun/og/blog?title=${post.metadata.title}`,
+          url: `https://varun.fun/og/blog?title=${post.metadata.title}`,
         },
       ],
     },
@@ -40,7 +40,7 @@ export async function generateMetadata({ params }: PageProps) {
       card: "summary_large_image",
       creator: "@0x3nvy",
       images: [
-        `https://www.varun.fun/og/blog?title=${post.metadata.title}&top=${publishedTime}`,
+        `https://varun.fun/og/blog?title=${post.metadata.title}&top=${publishedTime}`,
       ],
     },
   }

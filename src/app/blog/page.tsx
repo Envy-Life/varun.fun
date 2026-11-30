@@ -51,7 +51,7 @@ export const metadata: Metadata = {
   openGraph: {
     images: [
       {
-        url: "https://www.varun.fun/og/home?title=blog",
+        url: "https://varun.fun/og/home?title=blog",
       },
     ],
   },
