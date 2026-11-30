@@ -1,9 +1,13 @@
 import { notFound } from "next/navigation"
 import { MDX } from "./mdx"
-import { getPostBySlug } from "@/lib/blog"
+import { getPostBySlug, getPosts } from "@/lib/blog"
 
 type PageProps = {
   params: Promise<{ slug: string }>
+}
+
+export function generateStaticParams() {
+  return getPosts().map((post) => ({ slug: post.slug }))
 }
 
 export async function generateMetadata({ params }: PageProps) {

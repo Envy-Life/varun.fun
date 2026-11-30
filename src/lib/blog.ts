@@ -1,5 +1,4 @@
-import fs from "fs"
-import path from "path"
+import { rawPosts } from "@/lib/posts.generated"
 
 export type Metadata = {
   title: string
@@ -17,7 +16,10 @@ export type MDXFileData = FrontmatterParseResult & {
 }
 
 export function getPosts(): MDXFileData[] {
-  return getMDXData(path.join(process.cwd(), "posts"))
+  return Object.entries(rawPosts).map(([slug, raw]) => ({
+    slug,
+    ...parseFrontmatter(raw),
+  }))
 }
 
 export function getPostBySlug(slug: string): MDXFileData | null {
@@ -52,29 +54,4 @@ function parseFrontmatter(fileContent: string): FrontmatterParseResult {
   })
 
   return { metadata: metadata as Metadata, content }
-}
-
-function getMDXFiles(dir: string): string[] {
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === ".mdx")
-}
-
-function readMDXFile(filePath: string): FrontmatterParseResult {
-  const rawContent = fs.readFileSync(filePath, "utf-8")
-
-  return parseFrontmatter(rawContent)
-}
-
-function getMDXData(dir: string): MDXFileData[] {
-  const mdxFiles = getMDXFiles(dir)
-
-  return mdxFiles.map((file) => {
-    const { metadata, content } = readMDXFile(path.join(dir, file))
-    const slug = path.basename(file, path.extname(file))
-
-    return {
-      metadata,
-      slug,
-      content,
-    }
-  })
 }
