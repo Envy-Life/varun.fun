@@ -10,6 +10,7 @@ export function ScrambleText({
   step = 1,
   scramble = 5,
   seed = 3,
+  replayOnClick = false,
 }: {
   text: string
   className?: string
@@ -18,8 +19,9 @@ export function ScrambleText({
   step?: number
   scramble?: number
   seed?: number
+  replayOnClick?: boolean
 }) {
-  const { ref } = useScramble({
+  const { ref, replay } = useScramble({
     text,
     speed,
     tick,
@@ -29,5 +31,11 @@ export function ScrambleText({
     overdrive: true,
   })
 
-  return <span ref={ref} className={className} />
+  return (
+    <span
+      ref={ref}
+      className={className}
+      onClick={replayOnClick ? replay : undefined}
+    />
+  )
 }

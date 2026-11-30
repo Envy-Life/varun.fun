@@ -1,6 +1,8 @@
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
 import { getPosts } from "@/lib/blog"
+import { BlogRow } from "@/components/item-row"
+import { RevealSection, SectionHeading } from "@/components/reveal"
 
 const posts = getPosts()
   .sort(
@@ -11,24 +13,16 @@ const posts = getPosts()
 
 export function BlogSection() {
   return (
-    <section className="mb-16 animate-fade-in-up">
-      <h2 className="text-2xl font-bold mb-6 flex items-center text-white">
-        <span className="text-accent mr-2">*</span>
-        blog
-      </h2>
+    <RevealSection className="mb-16">
+      <SectionHeading title="blog" count={posts.length} />
       <div className="space-y-4">
-        {posts.map((post, index) => (
-          <div key={index} className="flex justify-between items-center group">
-            <Link
-              href={`/blog/${post.slug}`}
-              className="text-gray-200 hover:text-accent transition-colors duration-200"
-            >
-              {post.metadata.title.toLowerCase()}
-            </Link>
-            <span className="text-sm text-gray-400">
-              {formatDate(post.metadata.date)}
-            </span>
-          </div>
+        {posts.map((post) => (
+          <BlogRow
+            key={post.slug}
+            href={`/blog/${post.slug}`}
+            title={post.metadata.title.toLowerCase()}
+            date={formatDate(post.metadata.date)}
+          />
         ))}
       </div>
       <Link
@@ -38,7 +32,7 @@ export function BlogSection() {
         all posts{" "}
         <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
       </Link>
-    </section>
+    </RevealSection>
   )
 }
 

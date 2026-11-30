@@ -12,6 +12,66 @@ body {
   background: var(--background);
 }
 
+/* ASCII art blocks. In the components layer so utilities can override. */
+@layer components {
+  .ascii {
+    margin: 0;
+    font-family: inherit;
+    font-size: 11px;
+    line-height: 13px;
+    white-space: pre;
+    letter-spacing: 0;
+    user-select: none;
+  }
+}
+
+/* Section heading dotted leader */
+.section-leader {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0 12px 0 16px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #374151;
+  letter-spacing: 3px;
+}
+
+/* Scroll reveal. Hidden state only applies once html.js is set, so the page
+   still shows without JavaScript. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.js [data-reveal] .section-leader {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s;
+}
+
+.js [data-reveal][data-seen] {
+  opacity: 1;
+  transform: none;
+}
+
+.js [data-reveal][data-seen] .section-leader {
+  clip-path: inset(0 0 0 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-reveal] .section-leader {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+}
+
 .shiki,
 .shiki span {
   color: var(--shiki-dark) !important;

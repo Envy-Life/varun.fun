@@ -19,7 +19,7 @@ const projects = [
   },
   {
     title: "Scalping Bot",
-    description: "A scalping bot for hyperliquid built using indicators from ta-lib",
+    description: "A high frequency scalping bot for hyperliquid hedged on polymarket 5m markets built using indicators.",
     role: "creator",
     technologies: ["python", "hyperliquid", "ta-lib", "pandas"],
     href: "https://github.com/Envy-Life",
