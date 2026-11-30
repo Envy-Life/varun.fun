@@ -12,10 +12,14 @@ export default {
       fontFamily: {
         mono: ["var(--font-geist-mono)"],
       },
+      transitionTimingFunction: {
+        reveal: "cubic-bezier(.2,.8,.2,1)",
+      },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
         accent: "#64CCC5",
+        "glitch-red": "#ff5c7a",
       },
     },
   },

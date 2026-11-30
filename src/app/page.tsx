@@ -5,11 +5,19 @@ import { LinksSection } from "@/components/links-section"
 
 const workItems: Item[] = [
   {
+    title: "Click",
+    role: "Technical lead - Click signer, perps and prediction markets",
+    period: "September 2025 - present",
+    description:
+      "Built industry's fastest TEE based non custodial signer, coming in at 3ms per signature, which powers every trade on Click. Built the ingestion and processing pipeline for Hyperliquid and Polymarket data.",
+    href: "https://click.trade",
+  },
+  {
     title: "Spicenet",
     role: "Senior infrastructure and protocol engineer",
-    period: "June 2024 - present",
+    period: "June 2024 - June 2026",
     description:
-      "Building the first omni composability middleware for the global financial internet.",
+      "Built the first omni composability middleware for the global financial internet.",
     href: "https://spicenet.io",
   },
   {
@@ -17,7 +25,7 @@ const workItems: Item[] = [
     role: "Devops Lead",
     period: "December 2023 - May 2024",
     description:
-      "Leading storage and processing infrastructure for a large-scale web3 geospatial data platform",
+      "Led storage and processing infrastructure for a large-scale web3 geospatial data platform",
     href: "https://www.proto-geo.xyz",
   },
   {
@@ -37,7 +45,7 @@ const workItems: Item[] = [
   }
 ]
 
-const projectItems = [
+const projectItems: Item[] = [
   {
     title: "Solana Indexer",
     role: "creator and maintainer",
@@ -48,7 +56,7 @@ const projectItems = [
   {
     title: "Scalping Bot",
     role: "creator",
-    description: "A scalping bot for hyperliquid built using indicators from ta-lib",
+    description: "A high frequency scalping bot for hyperliquid hedged on polymarket 5m markets built using indicators.",
     href: "https://github.com/Envy-Life",
   },
 ]
